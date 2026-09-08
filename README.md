@@ -24,30 +24,37 @@ O sistema simula uma plataforma de gerenciamento de criptoativos, permitindo:
 ```
 Voltz - Sprint 4/
 ├── com/voltz/
-│   ├── Main.java              # Ponto de entrada da aplicação
-│   ├── DemoCriptoAtivoBD.java # Demonstração do CRUD de CriptoAtivo no banco
-│   ├── sources.txt            # Lista de fontes para compilação
-│   ├── model/
-│   │   ├── Pessoa.java        # Classe base (nome, email)
-│   │   ├── Usuario.java       # Herda de Pessoa; login, permissão, empresa
-│   │   ├── Empresa.java       # Nome, CNPJ e lista de carteiras
-│   │   ├── Carteira.java      # Agrupa ativos e transações
-│   │   ├── CriptoAtivo.java   # Id, nome, símbolo, quantidade, valor
-│   │   ├── Transacao.java     # Entidade associativa (Usuario + CriptoAtivo)
-│   │   ├── Permissao.java     # Enum de níveis de acesso
-│   │   ├── Autenticacao.java  # Validação de login
-│   │   └── Relatorio.java     # Geração de relatórios (polimorfismo)
+│   ├── dao/
+│   │   └── CriptoAtivoDAO.java        # CRUD de CriptoAtivo (inserir/atualizar/excluir/listar)
 │   ├── db/
-│   │   └── ConexaoBD.java     # Conexão JDBC com o banco SQLite (voltz.db)
-│   └── dao/
-│       └── CriptoAtivoDAO.java # CRUD de CriptoAtivo (inserir/atualizar/excluir/listar)
-├── lib/
-│   └── sqlite-jdbc-*.jar      # Driver JDBC do SQLite
+│   │   └── ConexaoBD.java            # Conexão JDBC
+│   ├── factory/
+│   │   └── ConnectionFactory.java    # Fábrica de conexões (Oracle FIAP)
+│   ├── model/
+│   │   ├── Autenticacao.java         # Validação de login
+│   │   ├── Carteira.java             # Agrupa ativos e transações
+│   │   ├── CriptoAtivo.java          # Id, nome, símbolo, quantidade, valor
+│   │   ├── Empresa.java              # Nome, CNPJ e lista de carteiras
+│   │   ├── Permissao.java            # Enum de níveis de acesso
+│   │   ├── Pessoa.java               # Classe base (nome, email)
+│   │   ├── Relatorio.java            # Geração de relatórios (polimorfismo)
+│   │   ├── Transacao.java            # Entidade associativa (Usuario + CriptoAtivo)
+│   │   └── Usuario.java              # Herda de Pessoa; login, permissão, empresa
+│   ├── DemoCriptoAtivoBD.java        # Demonstração do CRUD no banco
+│   ├── Main.java                     # Ponto de entrada da aplicação
+│   └── sources.txt                   # Lista de fontes para compilação
 ├── docs/
-│   ├── Dicionário de Dados.pdf                                        # Descrição de cada atributo/tabela do modelo
-│   ├── Normalização de Dados.pdf                                      # Justificativa das formas normais aplicadas (1FN–3FN)
-│   └── Modelo Entidade-Relacionamento - Voltz ... (Modelo Relacional).pdf  # Diagrama ER e modelo relacional (Oracle Data Modeler)
-└── README.md
+│   ├── Dicionário de Dados.pdf
+│   ├── Modelo Entidade-Relacionamento...pdf
+│   └── Normalização de Dados.pdf
+├── lib/
+│   └── sqlite-jdbc-3.46.1.3.jar      # Driver JDBC local do SQLite
+├── resources.sql/
+│   ├── 01_create_tables.sql          # DDL (Criação de tabelas)
+│   └── 02_insert_data.sql            # DML (Carga e manipulação de dados)
+├── .gitignore
+├── README.md
+└── tiopatinhas-main.iml
 ```
 
 ---
