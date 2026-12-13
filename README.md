@@ -1,11 +1,9 @@
-# 💰 Voltz - Sistema de Gestão de Criptoativos (Missão Tio Patinhas)
+# Voltz - Sistema de Gestão de Criptoativos (Missão Tio Patinhas)
 
 Projeto acadêmico em **Java** integrado ao **Banco de Dados Oracle da FIAP** via **JDBC**, com camada de
 conexão, camada **DAO** e CRUD (INSERT, UPDATE, DELETE, SELECT) para **todas as tabelas** do modelo.
 
----
-
-## 🏗️ Estrutura do Projeto
+## Estrutura do Projeto
 
 ```
 tiopatinhas/
@@ -34,9 +32,7 @@ tiopatinhas/
 └── README.md
 ```
 
----
-
-## 🔌 Camada de conexão
+## Camada de conexão
 
 `ConnectionFactory` usa a URL oficial `jdbc:oracle:thin:@oracle.fiap.com.br:1521:ORCL`. **Usuário e senha não
 ficam no código.** Ordem de busca:
@@ -45,7 +41,7 @@ ficam no código.** Ordem de busca:
 2. arquivo `db.properties` (copie o `db.properties.example`);
 3. digitação no console (uma vez por execução).
 
-## 🗄️ Camada DAO
+## Camada DAO
 
 Todos os DAOs implementam `CrudDAO<T>`:
 
@@ -68,15 +64,13 @@ Todos os DAOs implementam `CrudDAO<T>`:
   1..n, faixa que a numeração automática nunca alcança.
 * Valores monetários usam `BigDecimal` (colunas `NUMBER(15,2)` / `NUMBER(18,8)`).
 
-## 🔁 Controle transacional
+## Controle transacional
 
 `OperacaoService.registrarOperacao(...)` desliga o auto-commit, trava a carteira (`FOR UPDATE`), valida as regras
 (saldo suficiente na compra, posição suficiente na venda), grava a `Transacao` e atualiza o `saldo_reais` na mesma
 transação. Se qualquer passo falha → `rollback`.
 
----
-
-## ▶️ Como executar
+## Como executar
 
 ### 1. Preparar o banco
 
@@ -112,14 +106,10 @@ Sem Maven: compile os fontes de `com/voltz` com o `ojdbc8.jar` no classpath e ex
 > Se uma execução for interrompida à força (ex.: matar o processo), esses registros podem sobrar e a próxima
 > execução acusará `ORA-00001`; basta reexecutar `01_create_tables.sql` e `02_insert_data.sql`.
 
----
-
-## 🧬 Conceitos de POO aplicados
+## Conceitos de POO aplicados
 
 * **Herança:** `Usuario` herda de `Pessoa`.
 * **Polimorfismo:** override de `exibirInfo()`; overload de `Relatorio.gerarRelatorio(Usuario | Empresa)`;
   interface `CrudDAO<T>` implementada por todos os DAOs.
 * **Encapsulamento:** atributos privados com getters/setters; regras de saldo dentro de `Carteira`.
 * **Entidade associativa:** `Transacao` (carteira × criptoativo).
-
----
